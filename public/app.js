@@ -5,6 +5,7 @@ import { simulate } from "./oscillator.js";
   const tau = $('tau'), input = $('input');
   const labels = ['|00⟩', '|01⟩', '|10⟩', '|11⟩'];
   let playing = false, lastFrame = 0, animationFrame = null, lastSnapshot = null;
+
   function bars(container, names) {
     container.innerHTML = '';
     for (let i = 0; i < names.length; i++) {
@@ -16,6 +17,7 @@ import { simulate } from "./oscillator.js";
       line.append(label, bg, val); container.appendChild(line);
     }
   }
+
   bars($('logicalBars'), labels);
   bars($('levelBars'), Array.from({ length: 5 }, (_, n) => `|${n}⟩`));
   function fillBars(container, values) {
@@ -25,6 +27,7 @@ import { simulate } from "./oscillator.js";
       rows[i].querySelector('.val').textContent = `${(100 * v).toFixed(1)}%`;
     });
   }
+
   function plot(points) {
     const canvas = $('chart'); const ctx = canvas.getContext('2d');
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -53,6 +56,7 @@ import { simulate } from "./oscillator.js";
       ctx.stroke();
     }
   }
+
   function refresh() {
     // Some browsers round the range maximum a few ulps above 2π.
     const current = Math.max(0, Math.min(2 * Math.PI, Number(tau.value)));
@@ -68,7 +72,9 @@ import { simulate } from "./oscillator.js";
       plot(s.wave); $('error').textContent = '';
     } catch (e) { stop(); $('error').textContent = 'Simulation error: ' + e.message; }
   }
+
   function setTau(v) { tau.value = String(v); refresh(); }
+
   function stop() {
     playing = false;
     cancelAnimationFrame(animationFrame);
@@ -76,6 +82,7 @@ import { simulate } from "./oscillator.js";
     $('play').textContent = '▶ Play Time Evolution';
     $('play').setAttribute('aria-pressed', 'false');
   }
+
   function animate(t) {
     if (!playing) return;
     if (t - lastFrame > 42) {
@@ -84,6 +91,7 @@ import { simulate } from "./oscillator.js";
     }
     if (playing) animationFrame = requestAnimationFrame(animate);
   }
+
   $('zero').addEventListener('click', () => { stop(); setTau(0) });
   $('pi').addEventListener('click', () => { stop(); setTau(Math.PI) });
   $('play').addEventListener('click', () => {
@@ -93,8 +101,10 @@ import { simulate } from "./oscillator.js";
     $('play').setAttribute('aria-pressed', 'true');
     lastFrame = 0; animationFrame = requestAnimationFrame(animate);
   });
+
   input.addEventListener('change', () => { stop(); setTau(0) });
   tau.addEventListener('input', () => { stop(); refresh() });
   window.addEventListener('resize', () => { if (lastSnapshot) plot(lastSnapshot.wave) });
+
   refresh();
 })();
