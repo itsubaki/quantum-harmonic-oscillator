@@ -1,4 +1,4 @@
-# 量子調和振動子による量子コンピュータ・シミュレータ
+# 量子調和振動子による量子コンピュータ
 
 量子調和振動子の自由な時間発展によってCNOTを実装する、HTML・CSS・JavaScriptで作成したデモです。
 ニールセン＆チャン『Quantum Computation and Quantum Information』7.3節で説明されている符号化と時間発展を使用しています。
