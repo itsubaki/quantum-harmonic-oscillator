@@ -79,7 +79,7 @@ import { simulate } from "./oscillator.js";
     playing = false;
     cancelAnimationFrame(animationFrame);
     animationFrame = null;
-    $('play').textContent = '▶ Play Time Evolution';
+    $('play').textContent = '▶ Play time evolution';
     $('play').setAttribute('aria-pressed', 'false');
   }
 
